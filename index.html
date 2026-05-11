@@ -1,0 +1,368 @@
+<html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prevenciones OSINT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #f4f6fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+ 
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+ 
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #0d2240 60%, #0f3060 100%);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50px; right: -50px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(59,130,246,0.12);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -25px; right: -25px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 2px solid rgba(59,130,246,0.09);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59,130,246,0.2);
+      border: 0.5px solid rgba(59,130,246,0.4);
+      color: #7cb9f8;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .hero-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #4a9eff;
+      margin-bottom: 0.4rem;
+    }
+    .hero-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #fff;
+    }
+    .hero-title span { color: #4a9eff; }
+    .hero-sub {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1rem;
+      max-width: 500px;
+      line-height: 1.65;
+    }
+    .hero-cta {
+      margin-top: 0.75rem;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4a9eff;
+    }
+ 
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #1a1a2e;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #d1d5db;
+    }
+ 
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #fff;
+      border: 0.5px solid #e2e6ef;
+      border-radius: 14px;
+      padding: 1.25rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      border-color: #b0bcd4;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+    }
+    .card-icon {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .ic-blue   { background: #E6F1FB; color: #185FA5; }
+    .ic-teal   { background: #E1F5EE; color: #0F6E56; }
+    .ic-purple { background: #EEEDFE; color: #534AB7; }
+    .ic-amber  { background: #FAEEDA; color: #854F0B; }
+    .ic-pink   { background: #FBEAF0; color: #993556; }
+    .ic-coral  { background: #FAECE7; color: #993C1D; }
+    .ic-green  { background: #EAF3DE; color: #3B6D11; }
+    .ic-gray   { background: #F1EFE8; color: #5F5E5A; }
+ 
+    .card-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #8a95a8;
+      text-transform: uppercase;
+    }
+    .card-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1a1a2e;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .card-body {
+      font-size: 13px;
+      color: #555f72;
+      line-height: 1.6;
+    }
+ 
+    /* RECUERDA */
+    .recuerda {
+      background: #f0f4fb;
+      border: 0.5px solid #d1d9ea;
+      border-radius: 14px;
+      padding: 1.5rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+    }
+    .recuerda-icon {
+      font-size: 30px;
+      color: #185FA5;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .recuerda-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+    .recuerda ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .recuerda li {
+      font-size: 13.5px;
+      color: #555f72;
+      line-height: 1.55;
+      padding-left: 18px;
+      position: relative;
+    }
+    .recuerda li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #4a9eff;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .recuerda li strong { color: #1a1a2e; font-weight: 600; }
+ 
+    /* FOOTER */
+    .footer-bar {
+      border-top: 0.5px solid #d1d5db;
+      padding-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #8a95a8;
+      font-size: 13.5px;
+    }
+    .footer-bar i { color: #185FA5; font-size: 20px; }
+    .footer-bar strong { color: #1a1a2e; font-weight: 600; }
+ 
+    @media (max-width: 520px) {
+      .hero-title { font-size: 1.7rem; }
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+      .recuerda { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+ 
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-badge">
+        <i class="ti ti-shield-lock"></i> En redes sociales y fuentes abiertas
+      </div>
+      <div class="hero-tag">Prevenciones de</div>
+      <h1 class="hero-title">
+        Identificación de<br>
+        <span>Patrones Criminales</span><br>
+        por OSINT
+      </h1>
+      <p class="hero-sub">La información que compartes en redes puede ser usada para identificar patrones y actividades delictivas.</p>
+      <p class="hero-cta">Protégete. Infórmate. Comparte con conciencia.</p>
+    </div>
+ 
+    <!-- PREVENCIONES -->
+    <div class="section-title">Prevenciones clave</div>
+ 
+    <div class="cards-grid">
+ 
+      <div class="card">
+        <div class="card-icon ic-blue"><i class="ti ti-lock"></i></div>
+        <div>
+          <div class="card-num">01</div>
+          <div class="card-title">Configura tu privacidad</div>
+        </div>
+        <p class="card-body">Ajusta las configuraciones de tus redes para limitar quién puede ver tu información, publicaciones y contactos.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-teal"><i class="ti ti-user-off"></i></div>
+        <div>
+          <div class="card-num">02</div>
+          <div class="card-title">Limita la información personal</div>
+        </div>
+        <p class="card-body">Evita publicar datos sensibles como tu dirección, rutinas, número de teléfono, lugar de trabajo o estudios.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-purple"><i class="ti ti-calendar-time"></i></div>
+        <div>
+          <div class="card-num">03</div>
+          <div class="card-title">Cuida tus patrones de comportamiento</div>
+        </div>
+        <p class="card-body">No compartas en tiempo real tus ubicaciones o planes. Los patrones de horarios y movimientos son rastreables.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-amber"><i class="ti ti-photo"></i></div>
+        <div>
+          <div class="card-num">04</div>
+          <div class="card-title">Revisa lo que publicas</div>
+        </div>
+        <p class="card-body">Las fotos, videos y metadatos pueden revelar más de lo que crees: ubicación, fecha, dispositivos, etc.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-pink"><i class="ti ti-users"></i></div>
+        <div>
+          <div class="card-num">05</div>
+          <div class="card-title">Cuida tu círculo y etiquetas</div>
+        </div>
+        <p class="card-body">Otras personas pueden compartir información sobre ti o etiquetarte en publicaciones que revelen tu ubicación o actividades.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-coral"><i class="ti ti-message-circle"></i></div>
+        <div>
+          <div class="card-num">06</div>
+          <div class="card-title">Piensa antes de compartir</div>
+        </div>
+        <p class="card-body">Evita expresar opiniones que puedan revelar información sobre tus rutinas, creencias o conexiones.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-green"><i class="ti ti-hash"></i></div>
+        <div>
+          <div class="card-num">07</div>
+          <div class="card-title">Sé cauto con tendencias y retos</div>
+        </div>
+        <p class="card-body">Participar en tendencias puede exponer información personal o tu ubicación sin que lo adviertas.</p>
+      </div>
+ 
+      <div class="card">
+        <div class="card-icon ic-gray"><i class="ti ti-eye-off"></i></div>
+        <div>
+          <div class="card-num">08</div>
+          <div class="card-title">Monitorea tu huella digital</div>
+        </div>
+        <p class="card-body">Busca tu nombre y revisa qué información está disponible públicamente sobre ti. Menos exposición, menos riesgo.</p>
+      </div>
+ 
+    </div>
+ 
+    <!-- RECUERDA -->
+    <div class="recuerda">
+      <i class="ti ti-shield-check recuerda-icon"></i>
+      <div>
+        <div class="recuerda-title">Recuerda</div>
+        <ul>
+          <li>La OSINT (Inteligencia de Fuentes Abiertas) puede usar datos públicos para identificar patrones, relaciones y comportamientos.</li>
+          <li>Los criminales pueden usar esta información para planificar fraudes, robos, extorsiones o suplantaciones.</li>
+          <li><strong>Menos información + Más privacidad = Menos riesgo.</strong></li>
+        </ul>
+      </div>
+    </div>
+ 
+    <!-- FOOTER -->
+    <div class="footer-bar">
+      <i class="ti ti-lock"></i>
+      <span>Tu información es poder. <strong>Protégela.</strong></span>
+    </div>
+ 
+  </div>
+</body>
+</html>
